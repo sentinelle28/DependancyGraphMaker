@@ -58,6 +58,7 @@ let is_line_to_keep (l:string):bool =
             else for_loop (i+1) npos
     in for_loop 0 0
 
+(*trim whole file to a single list*)
 let get_potential_connection_list_from_file (file:string) : string list=
     let fi = open_in file in 
     let rec while_loop (l:string list):string list =
@@ -70,10 +71,12 @@ let get_potential_connection_list_from_file (file:string) : string list=
         with _-> l
     in while_loop []
 
+(*find the first non "" string in list*)
 let rec get_valid_string (l:string list):string =
     match l with []->""
     |t::q -> if String.length t > 0 then t else get_valid_string q
 
+(*take a string list and give a new string list without to_detect element*)
 let reduced_list (l:string list):string list =
     List.map (fun x-> String.trim (get_valid_string (String.rsplit_all to_dectect x))) l
 
