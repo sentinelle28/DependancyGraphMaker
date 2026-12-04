@@ -1,8 +1,8 @@
 CC = ocamlc
-CFLAGS = -w +A -warn-error +A
+CFLAGS = -w +A -I build
 BUILD_DIR = build
 MAIN = dependacy_graph_maker
-QS = $(BUILD_DIR)/quick_search.cmo
+QS = $(BUILD_DIR)/quick_search.cmo $(BUILD_DIR)/file_explorer.cmo
 TARGET = $(BUILD_DIR)/dgm
 
 .RECIPEPREFIX = >
@@ -12,8 +12,8 @@ clearterminal:
 build_caml: clearterminal $(TARGET)
 $(TARGET): $(QS)
 >$(CC) $(CFLAGS) $(MAIN).ml -i > $(MAIN).mli
->$(CC) $(CFLAGS) $^ $(MAIN).mli -c 
->$(CC) $(CFLAGS) $^ $(MAIN).ml -o  build/dgm
+>$(CC) $(CFLAGS) $(MAIN).mli -c 
+>$(CC) $(CFLAGS) $(MAIN).ml -o  build/dgm
 >mv *.cmi build/
 >mv *.cmo build/
 

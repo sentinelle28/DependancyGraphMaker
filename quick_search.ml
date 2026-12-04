@@ -9,7 +9,7 @@ let did_reconised (a:automate) (pos:int)=
 let create_search_automate (word:string):automate =
     let n = String.length word in
     let delta (pos:int) (c:char):int = 
-        if word.(pos) = c then pos+1
+        if word.[pos] = c then pos+1
         else 0
     in {delta = delta; successful_exit = n}
 
