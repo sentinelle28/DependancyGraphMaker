@@ -12,7 +12,7 @@ let rec get_whole_folder_list (folder:string) (rec_acc:string list):string list 
     let rec for_loop (i:int) (for_acc:string list):string list = 
         if i = n then for_acc 
         else
-            let new_file = folder^(folder_children.(i)) in
+            let new_file = folder^"/"^(folder_children.(i)) in
             for_loop (i+1) (
             if Sys.is_directory (new_file) then get_whole_folder_list new_file for_acc
             else  new_file::for_acc
@@ -41,10 +41,13 @@ let export_graph (g:triad) (export_file_name:string):unit=
         |t::h::q -> Printf.fprintf fo " <%s> ," t;print_graph_line (h::q)
     in 
     for i = 0 to n-1 do
-        Printf.fprintf fo "<%so> ->" g.name.(i);
-        print_graph_line g.g.(i)
+        (*print only file which have connections*)
+        if g.g.(i) <> [] then(
+            Printf.fprintf fo "<%so> ->" g.name.(i);
+            print_graph_line g.g.(i)
+        )
     done;
-    Printf.fprintf fo "}";
+    Printf.fprintf fo "\n}";
     close_out fo
 
 (*worth of the line*)
@@ -54,7 +57,7 @@ let is_line_to_keep (l:string) (qs_detector):bool =
         if i = n then false 
         else 
             let npos = Quick_search.advance qs_detector l.[i] pos in 
-            if Quick_search.did_reconised qs_detector npos then true
+            if Quick_search.did_reconised qs_detector npos then (print_string "detected \n";true)
             else for_loop (i+1) npos
     in for_loop 0 0
 
@@ -79,24 +82,29 @@ let rec get_valid_string (l:string list):string =
     match l with []->""
     |t::q -> if String.length t > 0 then t else get_valid_string q
 
+let rec get_substring (j:int) (n:int) (s:string) (acc:string):string =
+    if j = n then acc
+    else
+        (
+            let ns = String.make 1 (s.[j]) in
+            get_substring (j+1) n s (acc^ns)
+        )
 
 let split_string (dect) (l:string):string=
     let qs_detector = Quick_search.create_search_automate dect in
     let n = String.length l in
     let rec for_loop (i:int) (pos:int) =
-        if i = n then l
-        else 
+        if i = n then (l)
+        else (
             let npos = Quick_search.advance qs_detector l.[i] pos in 
-            if Quick_search.did_reconised qs_detector npos then 
+            if Quick_search.did_reconised qs_detector npos then (
                 (*copy new string*)
-                let rec for_loop_s (j:int) (s:string):string =
-                    if j = n then s
-                    else (
-                        let ns = String.make (1) s.[j] in
-                        for_loop_s (j+1) (s^ns)
-                    )
-                in for_loop_s (i+1) ""
-            else for_loop (i+1) npos
+                get_substring (i+1) n l ""
+                )
+            else ( 
+                for_loop (i+1) npos
+                )
+        )
     in for_loop 0 0
     
 (*take a string list and return a new list which contains only files names*)

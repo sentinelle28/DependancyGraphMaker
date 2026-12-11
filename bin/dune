@@ -1,6 +1,6 @@
 (executable
  (public_name dgm)
- (name main)
+ (name dgm)
  (libraries SrcLibrary)
  (flags -w +33)
  )
