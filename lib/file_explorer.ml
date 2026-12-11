@@ -43,7 +43,7 @@ let export_graph (g:triad) (export_file_name:string):unit=
     for i = 0 to n-1 do
         (*print only file which have connections*)
         if g.g.(i) <> [] then(
-            Printf.fprintf fo "<%so> ->" g.name.(i);
+            Printf.fprintf fo "<%s> ->" g.name.(i);
             print_graph_line g.g.(i)
         )
     done;
@@ -57,7 +57,7 @@ let is_line_to_keep (l:string) (qs_detector):bool =
         if i = n then false 
         else 
             let npos = Quick_search.advance qs_detector l.[i] pos in 
-            if Quick_search.did_reconised qs_detector npos then (print_string "detected \n";true)
+            if Quick_search.did_reconised qs_detector npos then (true)
             else for_loop (i+1) npos
     in for_loop 0 0
 
@@ -108,6 +108,7 @@ let split_string (dect) (l:string):string=
     in for_loop 0 0
     
 (*take a string list and return a new list which contains only files names*)
+(*needs to remove everything which isn't a . or a letter *)
 let reduced_list_of_file (l:string list):string list =
     (*goes from to_dectect ? -> ?*)
     let lws = List.map (fun x-> 
@@ -118,12 +119,14 @@ let reduced_list_of_file (l:string list):string list =
     ) lws
 
 (*next search in triad for the file related to s*)
+
 let search_one_word (s:string) (t:triad) (to_add:int):unit =
     let n = Array.length t.g in
     let temp_auto = Quick_search.create_search_automate s in
     let rec for_loop (i:int):unit =
         if i = n then ()
         else
+            (* we are going to try to search for the best partial match*)
             if is_line_to_keep (t.name.(i)) (temp_auto) then 
                 t.g.(to_add) <- (t.name.(i))::t.g.(to_add)
             else for_loop (i+1)
