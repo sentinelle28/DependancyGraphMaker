@@ -1,0 +1,6 @@
+(executable
+ (public_name dgm)
+ (name main)
+ (libraries SrcLibrary)
+ (flags -w +33)
+ )

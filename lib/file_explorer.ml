@@ -1,8 +1,8 @@
 open Quick_search
-type graph = string list array
-type triad = {g:graph; name:string array}
 let to_dectect = "#include"
 let qs_detector = Quick_search.create_search_automate to_dectect
+type graph = string list array
+type triad = {g:graph; name:string array}
 
 (*rec search for files*)
 let rec get_whole_folder_list (folder:string) (rec_acc:string list):string list = 
