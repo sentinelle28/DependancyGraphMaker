@@ -145,8 +145,7 @@ let reduced_list_of_file (l:string list):string list =
     ) l in
     (*from /? -> ? *)
     List.map (fun x -> 
-        let tmp = extract_last_string is_char_to_keep x in
-        print_string tmp;print_string "\n";tmp
+        extract_last_string is_char_to_keep x
     ) lws
 
 (*This is searching in triad for the file related to s*)

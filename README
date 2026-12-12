@@ -1,5 +1,16 @@
-The aim of this project is develloped a tool to produced a .dot file. This 
-file is a graph of all current files in a project and their relationship (who includes who).
-To run to ./dgm abs_path_to_the_folder
-This project only detects #include and only one per line
-it does not display standard library include !!!
+Dgm or Dependacy Graph maker is a tool which aims as the name states it to
+create a graph of your current project. It will produce a .dot file which illustrates all the detectable relationship (which files includes which other) between your files. It is recommanded that you specify your own element to detect (read more in the documentation).
+
+To run the project once build use ./dgm absolute_path_to_the_folder.
+(*)Documentation(*):
+The DGM program works has a few restriction.
+It only detects file relationship in the form of #include and only one per line without comment on said line.
+To give an exemple:
+DGM is used in a c project.
+Then if we have the file1 which has the following line
+#include file2
+DGM will create a one-way link from file1 to file2.
+
+DGM does not display standard library inclusion
+
+DGM is currently setup to detect #include.
