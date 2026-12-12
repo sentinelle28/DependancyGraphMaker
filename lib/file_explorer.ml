@@ -80,16 +80,31 @@ let get_potential_connection_list_from_file (file:string) : string list=
 (*find the first non "" string in list*)
 let rec get_valid_string (l:string list):string =
     match l with []->""
-    |t::q -> if String.length t > 0 then t else get_valid_string q
+    |t::q -> if t<> "" then t else get_valid_string q
+
+(* check if x is between min and max*)
+let is_in_bound (x:int) (min:int) (max:int):bool =
+    if x >= min && x<=max then true
+    else false
+
+(* this is the fonction used to know if on a given line one should keep the current caracter or not*)
+let is_char_to_keep (c:char):bool =
+    let b = Char.code c in
+    is_in_bound b 48 57 || (*numbers*)
+    is_in_bound b 65 90 ||(*capital letter*)
+    is_in_bound b 97 122 || (*small letter*)
+    b = 95 || (* _ *)
+    b = 46 (* . *)
 
 let rec get_substring (j:int) (n:int) (s:string) (acc:string):string =
-    if j = n then acc
+    if j = n then (acc)
     else
         (
             let ns = String.make 1 (s.[j]) in
             get_substring (j+1) n s (acc^ns)
         )
 
+(*detects dect and return the string without it*)
 let split_string (dect) (l:string):string=
     let qs_detector = Quick_search.create_search_automate dect in
     let n = String.length l in
@@ -106,7 +121,21 @@ let split_string (dect) (l:string):string=
                 )
         )
     in for_loop 0 0
-    
+
+(* extract the last non-empty string with no issue for to_keep in s*)
+let extract_last_string (to_keep:char->bool) (s:string):string =
+    let n = String.length s in
+    let rec for_loop (i:int) (acc:string) (l:string list):string list=
+        if i = n then acc::l
+        else
+            (
+                let c = s.[i] in
+                if to_keep c then
+                    for_loop (i+1) (acc^(String.make 1 c)) (l)
+                else for_loop (i+1) "" (acc::l)
+            )
+    in get_valid_string (for_loop 0 "" [])
+
 (*take a string list and return a new list which contains only files names*)
 (*needs to remove everything which isn't a . or a letter *)
 let reduced_list_of_file (l:string list):string list =
@@ -115,11 +144,12 @@ let reduced_list_of_file (l:string list):string list =
     (String.trim (split_string to_dectect x))
     ) l in
     (*from /? -> ? *)
-    List.map (fun x-> split_string to_dectect x
+    List.map (fun x -> 
+        let tmp = extract_last_string is_char_to_keep x in
+        print_string tmp;print_string "\n";tmp
     ) lws
 
-(*next search in triad for the file related to s*)
-
+(*This is searching in triad for the file related to s*)
 let search_one_word (s:string) (t:triad) (to_add:int):unit =
     let n = Array.length t.g in
     let temp_auto = Quick_search.create_search_automate s in
