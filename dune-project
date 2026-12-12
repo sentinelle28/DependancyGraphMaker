@@ -13,7 +13,7 @@
 
 (license CC BY-NC)
 
-(documentation "NO documentation for now")
+(documentation "documentation in readme")
 
 (package
  (name dgm)
