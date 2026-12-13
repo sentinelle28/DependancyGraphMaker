@@ -1,6 +1,4 @@
 open Quick_search
-let to_dectect = "#include"
-let qs_detector = Quick_search.create_search_automate to_dectect
 type graph = string list array
 type triad = {g:graph; name:string array}
 
@@ -62,7 +60,7 @@ let is_line_to_keep (l:string) (qs_detector):bool =
     in for_loop 0 0
 
 (*trim whole file to a single list*)
-let get_potential_connection_list_from_file (file:string) : string list=
+let get_potential_connection_list_from_file (file:string) (qs_detector) : string list=
     let fi = open_in file in 
     let rec while_loop (l:string list):string list =
         try
@@ -96,6 +94,7 @@ let is_char_to_keep (c:char):bool =
     b = 95 || (* _ *)
     b = 46 (* . *)
 
+(*get the substring between j and n*)
 let rec get_substring (j:int) (n:int) (s:string) (acc:string):string =
     if j = n then (acc)
     else
@@ -138,7 +137,7 @@ let extract_last_string (to_keep:char->bool) (s:string):string =
 
 (*take a string list and return a new list which contains only files names*)
 (*needs to remove everything which isn't a . or a letter *)
-let reduced_list_of_file (l:string list):string list =
+let reduced_list_of_file (l:string list) (to_dectect):string list =
     (*goes from to_dectect ? -> ?*)
     let lws = List.map (fun x-> 
     (String.trim (split_string to_dectect x))
@@ -161,13 +160,19 @@ let search_one_word (s:string) (t:triad) (to_add:int):unit =
             else for_loop (i+1)
     in for_loop 0
 
-let create_connection_for_file (i:int) (t:triad):unit=
-    let first_pass = get_potential_connection_list_from_file (t.name.(i)) in
-    let second_pass = reduced_list_of_file first_pass in
-    List.iter (fun x-> search_one_word x t i) second_pass
+(* explore a file contents and detects connection*)
+let create_connection_for_file (i:int) (t:triad) (qs_detector):unit=
+    let first_pass = get_potential_connection_list_from_file (t.name.(i)) qs_detector in
+    let second_pass = reduced_list_of_file first_pass (Quick_search.get_word qs_detector) in
+    List.iter (fun x -> search_one_word x t i) second_pass
 
-let init_connection (t:triad):unit=
+(* init connections for all files*)
+let init_connection (t:triad) (to_dectect_list:string list):unit=
     let n = Array.length t.g in
-    for i = 0 to n-1 do
-        create_connection_for_file i t
-    done
+    List.iter (fun to_dectect ->
+        let qs_detector = Quick_search.create_search_automate to_dectect in
+        for i = 0 to n-1 do
+            create_connection_for_file i t qs_detector
+        done
+    ) to_dectect_list
+    

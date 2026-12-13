@@ -1,5 +1,8 @@
 
 open SrcLibrary.File_explorer
+
+let default_to_detect_list = ["#include"]
+
 let main () =
     if Array.length (Sys.argv) = 1 then Printf.printf "\n No path was provided \n"
     else
@@ -10,7 +13,7 @@ let main () =
             else  
                 begin
                 let t = SrcLibrary.File_explorer.create_graph abs_path_to_directory in
-                SrcLibrary.File_explorer.init_connection t;
+                SrcLibrary.File_explorer.init_connection t default_to_detect_list;
                 SrcLibrary.File_explorer.export_graph t "dgm_out.txt"
                 end
         end
