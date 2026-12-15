@@ -1,23 +1,29 @@
 DGM (Dependacy Graph Maker)
 --------------------------------------------------------------------------
 Dgm or Dependacy Graph Maker is a tool which aims as the name states it to
-create a graph of your current project. It will produce a .dot file which illustrates all the detectable relationship (which files includes which other) between your files. It is recommanded that you specify your own element to detect (read more in the documentation).
+create a graph of your current project. It will produce a .dot file which 
+illustrates all the detectable relationship (which files includes which 
+other) between your files. It is recommanded that you specify your own
+ element to detect (read more in the documentation).
 
 To run the project once build use ./dgm absolute_path_to_the_folder.
 
 (*)Documentation(*):
 The DGM program has a few restriction on how it operates.
-It only detects file relationship in the form of #include or other form of inclusion and only one per line without comment on said line.
+It only detects file relationship in the form of #include or other form
+ of inclusion and only one per line without comment on said line.
 To give an exemple:
 DGM is used in a c project.
 Then if we have the file1 which has the following line
 #include file2
 DGM will create a one-way link from file1 to file2.
 
-Be aware that currently DGM is case sensitive so File1 is not file1 (for now).
+Be aware that currently DGM is case sensitive so File1 is not
+ file1 (for now).
 DGM does not display standard library inclusion !
 
-DGM is currently setup to detect #include, it does not work very well with other langages such as Ocaml which used a widely used word open ...
+DGM is currently setup to detect #include, it does not work very 
+well with other langages such as Ocaml which used a widely used word open ...
 
 --------------------------------------------------------------------------
 License CC BY-NC

@@ -1,5 +1,5 @@
 (library
  (name  SrcLibrary)
- (modules File_explorer Quick_search)
+ (modules File_explorer Quick_search String_processer)
  (flags -w +33)
 )

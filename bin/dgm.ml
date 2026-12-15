@@ -4,8 +4,10 @@ open SrcLibrary.File_explorer
 let default_to_detect_list = ["#include"]
 
 let main () =
+    (*check if there is an arg*)
     if Array.length (Sys.argv) = 1 then Printf.printf "\n No path was provided \n"
     else
+        (*check if the arg is a directory*)
         begin
             let abs_path_to_directory = Sys.argv.(1) in
             if not (Sys.is_directory abs_path_to_directory) then
