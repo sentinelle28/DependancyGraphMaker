@@ -9,7 +9,9 @@ let is_line_to_keep (l:string) (qs_detector):bool =
         else 
             let npos = Quick_search.advance qs_detector l.[i] pos in 
             if Quick_search.did_reconised qs_detector npos then (true)
-            else for_loop (i+1) npos
+            else 
+                if npos = pos then false
+                else for_loop (i+1) npos
     in for_loop 0 0
 
 (*find the first non "" string in list*)

@@ -9,14 +9,18 @@ other) between your files. It is recommanded that you specify your own
 To run the project once build use ./dgm absolute_path_to_the_folder.
 
 (*)Documentation(*):
-The DGM program has a few restriction on how it operates.
+The DGM program has a few restrictions on how it operates.
 It only detects file relationship in the form of #include or other form
  of inclusion and only one per line without comment on said line.
+Be wary, the inclusion link detector doesn't work if there is something before.
 To give an exemple:
 DGM is used in a c project.
 Then if we have the file1 which has the following line
 #include file2
+*#include file3
 DGM will create a one-way link from file1 to file2.
+But DGM will not create a one-way link from file1 to file3 (because there is
+something before the include).
 
 Be aware that currently DGM is case sensitive so File1 is not
  file1 (for now).
