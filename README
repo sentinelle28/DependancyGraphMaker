@@ -3,14 +3,14 @@ DGM (Dependacy Graph Maker)
 Dgm or Dependacy Graph Maker is a tool which aims as the name states it to
 create a graph of your current project. It will produce a .dot file which 
 illustrates all the detectable relationship (which files includes which 
-other) between your files. It is recommanded that you specify your own
- element to detect (read more in the documentation).
+other) between your files. To specify your own element to detect, go into the
+to_detect.dgm and add one keyword to detect per line.
 
 To run the project once build use ./dgm absolute_path_to_the_folder.
 
 (*)Documentation(*):
 The DGM program has a few restrictions on how it operates.
-It only detects file relationship in the form of #include or other form
+It only detects file relationship in the form of #include or other form (open,etc)
  of inclusion and only one per line without comment on said line.
 Be wary, the inclusion link detector doesn't work if there is something before.
 To give an exemple:
@@ -22,12 +22,24 @@ DGM will create a one-way link from file1 to file2.
 But DGM will not create a one-way link from file1 to file3 (because there is
 something before the include).
 
-Be aware that currently DGM is case sensitive so File1 is not
- file1 (for now).
-DGM does not display standard library inclusion !
+Be aware that DGM does not work very well on files that have the same name 
+so be sure to have different naming scheme.
+For instance:
+file1.h
+file1.c
+is a valid project 
+but 
+->src
+-->file1.c
+->other
+-->file1.c
+is an issue for DGM
 
-DGM is currently setup to detect #include, it does not work very 
-well with other langages such as Ocaml which used a widely used word open ...
+Furthermore, DGM does not display standard library inclusion !
+
+DGM can detect anything provided you modify to_detect.dgm .
+However before moving on an exemple be wary that the DGM may create bad connection
+provided you are on a langage with bizzare inclusion.
 
 --------------------------------------------------------------------------
 License CC BY-NC

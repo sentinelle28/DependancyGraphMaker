@@ -1,7 +1,22 @@
 open Quick_search
 (* this is the file where the string processing is done*)
 
-(*worth of the line*)
+(*check if the char c is a dot *)
+let is_dot (c:char):bool = Char.code c = 46
+
+(*search the whole line for to detect*)
+let expensive_is_line_to_keep (l:string) (qs_detector):bool =
+    let n = String.length l in
+    let rec for_loop (i:int) (pos:int) =
+        if i = n then false 
+        else 
+            let npos = Quick_search.advance qs_detector l.[i] pos in 
+            if Quick_search.did_reconised qs_detector npos then (true)
+            else 
+                for_loop (i+1) npos
+    in for_loop 0 0
+
+(*Search the least amount to know if there is an inclusion or not*)
 let is_line_to_keep (l:string) (qs_detector):bool =
     let n = String.length l in
     let rec for_loop (i:int) (pos:int) =
@@ -38,25 +53,30 @@ let rec get_substring (j:int) (n:int) (s:string) (acc:string):string =
     if j = n then (acc)
     else
         (
-            let ns = String.make 1 (s.[j]) in
-            get_substring (j+1) n s (acc^ns)
+            (*make all substring in lowercase to make some detection possible for 
+            langage such as Ocaml....
+            *)
+            let ns = String.make 1 (Char.lowercase_ascii (s.[j])) in
+            get_substring (j+1) n s (acc^(ns))
         )
 
-(* extract the last non-empty string with no issue for to_keep in s*)
-let extract_last_string (to_keep:char->bool) (s:string):string =
+(*get all valid string in a line which does not trigger to_keep*)
+let extract_from_string (to_keep:char->bool) (s:string):string list=
     let n = String.length s in
     let rec for_loop (i:int) (acc:string) (l:string list):string list=
         if i = n then acc::l
         else
             (
-                let c = s.[i] in
+                let c = (Char.lowercase_ascii s.[i]) in
                 if to_keep c then
                     for_loop (i+1) (acc^(String.make 1 c)) (l)
                 else for_loop (i+1) "" (acc::l)
             )
-    in get_valid_string (for_loop 0 "" [])
+    in (for_loop 0 "" [])
 
-
+(* extract the last non-empty string with no issue for to_keep in s*)
+let extract_last_string (to_keep:char->bool) (s:string):string =
+    get_valid_string (extract_from_string to_keep s)
 
 (*detects dect and return the string without it*)
 let split_string (dect:string) (l:string):string=
@@ -75,3 +95,6 @@ let split_string (dect:string) (l:string):string=
                 )
         )
     in for_loop 0 0
+
+(* to get extensions*)
+let is_char_strict x = is_char_to_keep x && (not (is_dot x))

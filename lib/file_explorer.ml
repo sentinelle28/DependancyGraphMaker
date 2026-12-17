@@ -51,7 +51,9 @@ let reduced_list_of_file (l:string list) (to_dectect:string):string list =
         String_processer.extract_last_string is_char_to_keep x
     ) lws
 
-(*This is searching in triad for the file related to s*)
+(*This is searching in triad for the file related to s
+ The only issue is that is does not work very well with file with no extension
+*)
 let search_word_in_triad (s:string) (t:triad) (to_add:int):unit =
     match Hashtbl.find_opt t.h s with 
         |None -> ()
@@ -61,7 +63,17 @@ let search_word_in_triad (s:string) (t:triad) (to_add:int):unit =
 let create_connection_for_file (i:int) (t:triad) (qs_detector):unit=
     let first_pass = get_potential_connection_list_from_file (t.name.(i)) qs_detector in
     let second_pass = reduced_list_of_file first_pass (Quick_search.get_word qs_detector) in
-    List.iter (fun x -> search_word_in_triad x t i) second_pass
+    List.iter (fun x -> 
+        (*this detect if the string we got back was without a dot or not*)
+        if String_processer.expensive_is_line_to_keep x (Quick_search.create_search_automate ".") then
+            (search_word_in_triad x t i) (* case where there is a dot when there is a dot we definitly know which file to link to*)
+        else (
+            (* the idea is that string without a . must be match the file extension of the current file*)
+            (*for instance if we have file1.ml which contain open File2 then DGM should reconise file2.ml [if it exists]*)
+            let extention = "."^(String_processer.extract_last_string is_char_strict (t.name.(i))) in
+            search_word_in_triad (x^extention) t i
+            ) (*case no dot*)
+        ) second_pass
 
 (*a graph with no connection*)
 let create_graph (folder:string): triad =
