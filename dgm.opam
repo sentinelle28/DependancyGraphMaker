@@ -5,9 +5,9 @@ description: "A longer description"
 maintainer: ["sentinelle28"]
 authors: ["sentinelle28"]
 license: ["CC" "BY-NC"]
-homepage: "https://github.com/username/reponame"
-doc: "NO documentation for now"
-bug-reports: "https://github.com/username/reponame/issues"
+homepage: "https://github.com/sentinelle28/DependancyGraphMaker"
+doc: "Documentation is in readme"
+bug-reports: "https://github.com/sentinelle28/DependancyGraphMaker/issues"
 depends: [
   "ocaml"
   "dune" {>= "3.14"}

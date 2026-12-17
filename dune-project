@@ -5,7 +5,7 @@
 (generate_opam_files true)
 
 (source
- (github username/reponame))
+ (github sentinelle28/DependancyGraphMaker))
 
 (authors "sentinelle28")
 
@@ -18,7 +18,7 @@
 (package
  (name dgm)
  (synopsis "A package to build dependacy graph")
- (description "A longer description")
+ (description "This aims at showing a project graph and its dependacy")
  (depends ocaml dune)
  )
 

@@ -3,10 +3,12 @@ DGM (Dependacy Graph Maker)
 Dgm or Dependacy Graph Maker is a tool which aims as the name states it to
 create a graph of your current project. It will produce a .dot file which 
 illustrates all the detectable relationship (which files includes which 
-other) between your files. To specify your own element to detect, go into the
-to_detect.dgm and add one keyword to detect per line.
+other) between your files.
 
-To run the project once build use ./dgm absolute_path_to_the_folder.
+To run the project once build use ./dgm absolute_path_to_the_folder file_of_inclusion
+where absolute_path_to_the_folder is the absolute path from the root to the folder which you want dgm to do its work
+and file_of_inclusion is the file which contain all keyword to detect (one per line) from 
+all the different langages.
 
 (*)Documentation(*):
 The DGM program has a few restrictions on how it operates.
@@ -37,7 +39,7 @@ is an issue for DGM
 
 Furthermore, DGM does not display standard library inclusion !
 
-DGM can detect anything provided you modify to_detect.dgm .
+DGM can detect anything provided you specify it in the file_of_inclusion and one keyword per line.
 However before moving on an exemple be wary that the DGM may create bad connection
 provided you are on a langage with bizzare inclusion.
 
