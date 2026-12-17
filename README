@@ -6,6 +6,7 @@ illustrates all the detectable relationship (which files includes which
 other) between your files.
 
 To run the project once build use ./dgm absolute_path_to_the_folder file_of_inclusion
+or build the project with dune and do dune exec dgm absolute_path_to_the_folder file_of_inclusion
 where absolute_path_to_the_folder is the absolute path from the root to the folder which you want dgm to do its work
 and file_of_inclusion is the file which contain all keyword to detect (one per line) from 
 all the different langages.
